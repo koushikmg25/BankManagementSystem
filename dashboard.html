@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bank Management System</title>
+
+<style>
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#1d3557,#457b9d);
+margin:0;
+text-align:center;
+color:white;
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:40px;
+flex-wrap:wrap;
+}
+
+.card{
+background:white;
+color:black;
+width:270px;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.3);
+}
+
+input{
+width:90%;
+padding:10px;
+margin:8px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+border:none;
+border-radius:5px;
+background:#1d3557;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#457b9d;
+}
+
+#queue{
+margin-top:10px;
+text-align:left;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>🏦 Bank Management System</h1>
+
+<div class="container">
+
+<div class="card">
+<h2>Add Customer</h2>
+
+<input id="name" placeholder="Customer Name">
+<input id="balance" type="number" placeholder="Initial Balance">
+
+<button onclick="addCustomer()">Add to Queue</button>
+
+</div>
+
+<div class="card">
+<h2>Transactions</h2>
+
+<input id="amount" type="number" placeholder="Amount">
+
+<button onclick="deposit()">Deposit</button> <button onclick="withdraw()">Withdraw</button>
+
+<button onclick="loan()">Loan</button> <button onclick="fd()">Fixed Deposit</button> <button onclick="sip()">SIP Investment</button>
+
+<button onclick="serve()">Serve Customer</button>
+
+</div>
+
+<div class="card">
+<h2>Customer Queue</h2>
+
+<div id="queue"></div>
+</div>
+
+</div>
+
+<script>
+
+let queue=[];
+
+function addCustomer(){
+
+let name=document.getElementById("name").value;
+let balance=parseFloat(document.getElementById("balance").value);
+
+queue.push({name:name,balance:balance});
+
+document.getElementById("name").value="";
+document.getElementById("balance").value="";
+
+displayQueue();
+}
+
+function deposit(){
+
+if(queue.length==0)return;
+
+let amount=parseFloat(document.getElementById("amount").value);
+
+queue[0].balance+=amount;
+
+document.getElementById("amount").value="";
+
+displayQueue();
+}
+
+function withdraw(){
+
+if(queue.length==0)return;
+
+let amount=parseFloat(document.getElementById("amount").value);
+
+if(amount<=queue[0].balance){
+queue[0].balance-=amount;
+}
+
+document.getElementById("amount").value="";
+
+displayQueue();
+}
+
+function loan(){
+
+if(queue.length==0)return;
+
+let amount=parseFloat(document.getElementById("amount").value);
+
+alert("Loan approved for ₹"+amount+" to "+queue[0].name);
+
+document.getElementById("amount").value="";
+}
+
+function fd(){
+
+if(queue.length==0)return;
+
+let amount=parseFloat(document.getElementById("amount").value);
+
+let maturity=amount*1.06;
+
+alert("FD created. Maturity amount: ₹"+maturity.toFixed(2));
+
+document.getElementById("amount").value="";
+}
+
+function sip(){
+
+if(queue.length==0)return;
+
+let amount=parseFloat(document.getElementById("amount").value);
+
+let total=amount*12;
+
+alert("SIP started. Yearly investment: ₹"+total);
+
+document.getElementById("amount").value="";
+}
+
+function serve(){
+queue.shift();
+displayQueue();
+}
+
+function displayQueue(){
+
+let text="";
+
+for(let i=0;i<queue.length;i++){
+
+text+="👤 "+queue[i].name+" | Balance: ₹"+queue[i].balance+"<br>";
+
+}
+
+document.getElementById("queue").innerHTML=text;
+
+}
+
+</script>
+
+</body>
+</html>
